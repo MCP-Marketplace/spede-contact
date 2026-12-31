@@ -1,28 +1,32 @@
 name: Dispute a score or a block / Contester une cote ou un blocage
 description: Scores are not published yet; disputes open with them. / Aucune cote n'est publiée pour l'instant; les contestations ouvrent en même temps.
-title: "[dispute] "
-labels: ["dispute"]
+title: '[dispute] '
+labels:
+- dispute
 body:
-  - type: input
-    id: listing
-    attributes:
-      label: Listing / Inscription
-    validations:
-      required: true
-  - type: textarea
-    id: why
-    attributes:
-      label: Which fact is wrong, or what we did not see / Quel fait est erroné, ou ce que nous n'avons pas vu
-      description: A dispute can correct a fact or add proof. It cannot buy, raise or hide a score. / Une contestation peut corriger un fait ou ajouter une preuve. Elle ne peut ni acheter, ni relever, ni cacher une cote.
-    validations:
-      required: true
-  - type: dropdown
-    id: proof
-    attributes:
-      label: Proof of control / Preuve de contrôle
-      options:
-        - "/.well-known/spede-claim.txt on the listed domain / sur le domaine inscrit"
-        - "DNS TXT record / Enregistrement DNS TXT"
-        - "None yet / Aucune pour l'instant"
-    validations:
-      required: true
+- type: markdown
+  attributes:
+    value: '**The reply to this issue is automatic.** No person is assigned to answer. Read the [questions and answers](https://spede.ca/faq) first. / **La réponse à ce billet est automatique.** Aucune personne n''est chargée de répondre. Lisez d''abord les [questions et réponses](https://spede.ca/fr/faq).'
+- type: input
+  id: listing
+  attributes:
+    label: Listing / Inscription
+  validations:
+    required: true
+- type: textarea
+  id: why
+  attributes:
+    label: Which fact is wrong, or what we did not see / Quel fait est erroné, ou ce que nous n'avons pas vu
+    description: A dispute can correct a fact or add proof. It cannot buy, raise or hide a score. / Une contestation peut corriger un fait ou ajouter une preuve. Elle ne peut ni acheter, ni relever, ni cacher une cote.
+  validations:
+    required: true
+- type: dropdown
+  id: proof
+  attributes:
+    label: Proof of control / Preuve de contrôle
+    options:
+    - /.well-known/spede-claim.txt on the listed domain / sur le domaine inscrit
+    - DNS TXT record / Enregistrement DNS TXT
+    - None yet / Aucune pour l'instant
+  validations:
+    required: true

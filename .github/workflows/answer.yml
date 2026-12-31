@@ -1,0 +1,68 @@
+# Answers every new issue with a prepared reply and closes it. No person is involved.
+# Safe by construction: no outside action is used, nothing from the issue is ever run as a command, and the
+# token can only read this repository and write issues. Issue text is searched for a few words and nothing else.
+name: Automatic answer
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: answer-${{ github.event.issue.number }}
+jobs:
+  answer:
+    if: github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      LABELS: ${{ join(github.event.issue.labels.*.name, ' ') }}
+      TITLE: ${{ github.event.issue.title }}
+      BODY: ${{ github.event.issue.body }}
+    steps:
+      - name: Choose the reply, post it, label and close
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 1) The form's label decides. A blank issue is sorted by a few plain words, else it gets the general reply.
+          kind=general
+          case " $LABELS " in
+            *" correction "*) kind=correction ;;
+            *" dispute "*)    kind=dispute ;;
+            *" opt-out "*)    kind=opt-out ;;
+            *" privacy "*)    kind=privacy ;;
+          esac
+          text="$TITLE"$'\n'"$BODY"; text="${text:0:20000}"; text="${text,,}"
+          if [ "$kind" = general ]; then
+            case "$text" in
+              *robots.txt*|*opt-out*|*"opt out"*|*crawler*|*adtp-probe*|*retrait*|*"robot d'exploration"*) kind=opt-out ;;
+              *privacy*|*confidentialit*|*"personal information"*|*"personal data"*|*"renseignements personnels"*|*gdpr*|*pipeda*|*rgpd*) kind=privacy ;;
+              *score*|*cote*|*dispute*|*contest*|*blocked*|*bloqu*) kind=dispute ;;
+              *wrong*|*incorrect*|*outdated*|*"out of date"*|*erron*|*périm*|*correct*|*corrig*) kind=correction ;;
+            esac
+          fi
+          # 2) Matters a prepared reply cannot settle are left open with a label. The label promises nothing.
+          keep_open=no
+          if [ "$kind" = privacy ]; then keep_open=yes; fi
+          serious='lawyer|legal notice|court order|subpoena|takedown|dmca|cease and desist|trademark|copyright|avocat|mise en demeure|tribunal|marque de commerce|droit d.auteur|vulnerabilit|vulnérabilit|malware|phishing|hame.onnage|maliciel'
+          if [[ "$text" =~ $serious ]]; then keep_open=yes; fi
+          # 3) Post the prepared reply for that kind (a file in answers/ of this repository).
+          gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/answers/$kind.md" > answer.md
+          if [ "$keep_open" = yes ]; then
+            gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/answers/kept-open.md" >> answer.md
+          else
+            gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/answers/closed.md" >> answer.md
+          fi
+          gh issue comment "$NUMBER" --repo "$REPO" --body-file answer.md
+          gh label create answered-automatically --repo "$REPO" --color 1d76db --description "A prepared reply was posted; no person wrote it" --force >/dev/null 2>&1 || true
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label answered-automatically
+          if [ "$keep_open" = yes ]; then
+            gh label create for-the-operator --repo "$REPO" --color b60205 --description "Left open: personal information, legal or security matter. Not a promise of a reply" --force >/dev/null 2>&1 || true
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label for-the-operator
+          else
+            gh issue close "$NUMBER" --repo "$REPO" --reason completed
+          fi
+          echo "answered #$NUMBER as $kind (kept open: $keep_open)"

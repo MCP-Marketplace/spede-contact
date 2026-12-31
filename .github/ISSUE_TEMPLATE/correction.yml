@@ -1,23 +1,27 @@
 name: Correction / Correction
 description: A listing shows something wrong or out of date. / Une inscription affiche quelque chose d'erroné ou de périmé.
-title: "[correction] "
-labels: ["correction"]
+title: '[correction] '
+labels:
+- correction
 body:
-  - type: input
-    id: listing
-    attributes:
-      label: Listing / Inscription
-      description: Its name or id on spede.ca (for example io.github.example/server or ent_…) / Son nom ou son identifiant sur spede.ca
-    validations:
-      required: true
-  - type: textarea
-    id: what
-    attributes:
-      label: What is wrong, and what it should say / Ce qui est erroné, et ce qu'il faudrait afficher
-    validations:
-      required: true
-  - type: input
-    id: source
-    attributes:
-      label: Where the correct information is published / Où l'information exacte est publiée
-      description: A public page or registry entry. / Une page publique ou une entrée de registre.
+- type: markdown
+  attributes:
+    value: '**The reply to this issue is automatic.** No person is assigned to answer. Read the [questions and answers](https://spede.ca/faq) first. / **La réponse à ce billet est automatique.** Aucune personne n''est chargée de répondre. Lisez d''abord les [questions et réponses](https://spede.ca/fr/faq).'
+- type: input
+  id: listing
+  attributes:
+    label: Listing / Inscription
+    description: Its name or id on spede.ca (for example io.github.example/server or ent_…) / Son nom ou son identifiant sur spede.ca
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What is wrong, and what it should say / Ce qui est erroné, et ce qu'il faudrait afficher
+  validations:
+    required: true
+- type: input
+  id: source
+  attributes:
+    label: Where the correct information is published / Où l'information exacte est publiée
+    description: A public page or registry entry. / Une page publique ou une entrée de registre.
