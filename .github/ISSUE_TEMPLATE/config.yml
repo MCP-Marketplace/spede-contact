@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: How the directory and the crawler work / Fonctionnement du répertoire et du robot
-    url: https://spede.ca/bot
-    about: Opt-out in one robots.txt line / Retrait en une ligne de robots.txt
+- name: Questions and answers / Questions et réponses
+  url: https://spede.ca/faq
+  about: Most things are self-service. Replies here are automatic. / Presque tout se fait en libre-service. Les réponses ici sont automatiques.
+- name: How the directory and the crawler work / Fonctionnement du répertoire et du robot
+  url: https://spede.ca/bot
+  about: Opt-out in one robots.txt line / Retrait en une ligne de robots.txt
