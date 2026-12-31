@@ -1,0 +1,12 @@
+name: Privacy question / Question de confidentialité
+description: What the directory keeps or shows. / Ce que le répertoire conserve ou affiche.
+title: "[privacy] "
+labels: ["privacy"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question / Votre question
+      description: Public issue — no secrets or private addresses. / Billet public — ni secret, ni adresse privée.
+    validations:
+      required: true

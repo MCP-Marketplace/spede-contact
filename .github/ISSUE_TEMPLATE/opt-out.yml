@@ -1,0 +1,23 @@
+name: Opt-out / Retrait
+description: Remove a listing, or have the crawler skip your servers. / Retirer une inscription, ou faire ignorer vos serveurs par le robot.
+title: "[opt-out] "
+labels: ["opt-out"]
+body:
+  - type: markdown
+    attributes:
+      value: "Fastest: add `User-agent: adtp-probe` and `Disallow: /` to your robots.txt; the listing then reads \"Unrated: checks declined\". / Le plus rapide : ajoutez `User-agent: adtp-probe` et `Disallow: /` à votre robots.txt; l'inscription affichera alors « Non coté : vérifications refusées »."
+  - type: input
+    id: listing
+    attributes:
+      label: Listing or host / Inscription ou hôte
+    validations:
+      required: true
+  - type: dropdown
+    id: wish
+    attributes:
+      label: What you want / Ce que vous voulez
+      options:
+        - "Stop the crawler only / Arrêter le robot seulement"
+        - "Remove the listing from SPEDE / Retirer l'inscription de SPEDE"
+    validations:
+      required: true

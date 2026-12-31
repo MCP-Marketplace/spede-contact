@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How the directory and the crawler work / Fonctionnement du répertoire et du robot
+    url: https://spede.ca/bot
+    about: Opt-out in one robots.txt line / Retrait en une ligne de robots.txt
